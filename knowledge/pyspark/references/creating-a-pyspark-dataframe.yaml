@@ -1,0 +1,10 @@
+name: Creating a PySpark DataFrame
+type: reference
+technology: pyspark
+category: dataframe
+url: https://www.geeksforgeeks.org/python/creating-a-pyspark-dataframe/
+tags:
+- pyspark
+- dataframe
+- basics
+status: collected

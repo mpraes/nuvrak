@@ -1,0 +1,10 @@
+name: Pandas Profiling Library
+type: reference
+technology: pyspark
+category: dataframe
+url: https://github.com/pandas-profiling/pandas-profiling
+tags:
+- pandas
+- eda
+- profiling
+status: collected

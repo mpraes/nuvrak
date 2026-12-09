@@ -1,0 +1,10 @@
+name: Create DataFrame from Dictionary
+type: reference
+technology: pyspark
+category: dataframe
+url: https://www.geeksforgeeks.org/python/create-pyspark-dataframe-from-dictionary/
+tags:
+- pyspark
+- dataframe
+- dictionary
+status: collected

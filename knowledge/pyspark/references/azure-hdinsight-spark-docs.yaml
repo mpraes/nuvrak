@@ -1,0 +1,11 @@
+name: Azure HDInsight Spark Docs
+type: reference
+technology: pyspark
+category: performance
+url: https://docs.microsoft.com/en-us/azure/hdinsight/
+tags:
+- pyspark
+- azure
+- hdinsight
+- cloud
+status: collected

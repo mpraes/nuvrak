@@ -1,0 +1,10 @@
+name: PySpark Union and UnionAll
+type: reference
+technology: pyspark
+category: transformations
+url: https://www.geeksforgeeks.org/python/python-pyspark-union-and-unionall/
+tags:
+- pyspark
+- union
+- transformations
+status: collected

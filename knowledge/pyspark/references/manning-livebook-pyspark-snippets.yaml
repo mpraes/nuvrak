@@ -1,0 +1,10 @@
+name: Manning liveBook PySpark Snippets
+type: reference
+technology: pyspark
+category: dataframe
+url: https://livebook.manning.com/book/data-analysis-with-python-and-pyspark
+tags:
+- pyspark
+- book
+- snippets
+status: collected

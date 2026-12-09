@@ -195,7 +195,7 @@ def add_snippet(
         console.print("[red]Use either --code or --file, not both.[/red]")
         raise typer.Exit(code=1)
 
-    snippet_code = code or ""
+    snippet_code = code.replace("\\n", "\n") if code is not None else ""
     if file is not None:
         if not file.exists():
             console.print(f"[red]File not found:[/red] {file}")
@@ -237,7 +237,9 @@ def add_cheatsheet(
         console.print("[red]Use either --content or --file, not both.[/red]")
         raise typer.Exit(code=1)
 
-    cheatsheet_content = content
+    cheatsheet_content = (
+        content.replace("\\n", "\n") if content is not None else None
+    )
     if file is not None:
         if not file.exists():
             console.print(f"[red]File not found:[/red] {file}")

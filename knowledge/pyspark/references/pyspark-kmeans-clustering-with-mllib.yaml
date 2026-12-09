@@ -1,0 +1,11 @@
+name: PySpark KMeans Clustering with MLlib
+type: reference
+technology: pyspark
+category: transformations
+url: https://www.geeksforgeeks.org/machine-learning/k-means-clustering-using-pyspark-python/
+tags:
+- pyspark
+- mllib
+- clustering
+- kmeans
+status: collected

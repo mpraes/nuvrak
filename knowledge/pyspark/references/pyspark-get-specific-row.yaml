@@ -1,0 +1,10 @@
+name: PySpark Get Specific Row
+type: reference
+technology: pyspark
+category: dataframe
+url: https://www.geeksforgeeks.org/python/get-specific-row-from-pyspark-dataframe/
+tags:
+- pyspark
+- row
+- selection
+status: collected

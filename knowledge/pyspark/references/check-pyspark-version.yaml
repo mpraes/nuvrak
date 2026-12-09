@@ -1,0 +1,10 @@
+name: Check PySpark Version
+type: reference
+technology: pyspark
+category: dataframe
+url: https://www.geeksforgeeks.org/python/how-to-check-pyspark-version/
+tags:
+- pyspark
+- version
+- setup
+status: collected

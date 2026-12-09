@@ -1,0 +1,10 @@
+name: Black Python Code Formatter
+type: reference
+technology: pyspark
+category: dataframe
+url: https://black.readthedocs.io/
+tags:
+- python
+- formatting
+- style
+status: collected

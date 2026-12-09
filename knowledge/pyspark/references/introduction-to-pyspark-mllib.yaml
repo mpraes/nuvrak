@@ -1,0 +1,10 @@
+name: Introduction to PySpark MLlib
+type: reference
+technology: pyspark
+category: transformations
+url: https://www.geeksforgeeks.org/data-science/introduction-to-mlib-apache-spark/
+tags:
+- pyspark
+- mllib
+- ml
+status: collected

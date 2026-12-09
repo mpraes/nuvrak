@@ -1,0 +1,10 @@
+name: RegExr Regular Expression Builder
+type: reference
+technology: pyspark
+category: transformations
+url: https://regexr.com/
+tags:
+- regex
+- pyspark
+- strings
+status: collected

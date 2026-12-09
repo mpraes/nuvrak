@@ -1,0 +1,11 @@
+name: PySpark Drop Columns with All Nulls
+type: reference
+technology: pyspark
+category: transformations
+url: https://www.geeksforgeeks.org/python/remove-all-columns-where-the-entire-column-is-null-in-pyspark-dataframe/
+tags:
+- pyspark
+- cleaning
+- nulls
+- columns
+status: collected

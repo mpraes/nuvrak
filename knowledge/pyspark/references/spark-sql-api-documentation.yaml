@@ -1,0 +1,10 @@
+name: Spark SQL API Documentation
+type: reference
+technology: pyspark
+category: dataframe
+url: http://mng.bz/vozJ
+tags:
+- pyspark
+- spark-sql
+- api
+status: collected

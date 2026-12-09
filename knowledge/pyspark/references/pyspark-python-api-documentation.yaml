@@ -1,0 +1,10 @@
+name: PySpark Python API Documentation
+type: reference
+technology: pyspark
+category: dataframe
+url: http://spark.apache.org/docs/latest/api/python/
+tags:
+- pyspark
+- api
+- docs
+status: collected

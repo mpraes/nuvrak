@@ -1,0 +1,10 @@
+name: PySpark MapType in UDF
+type: reference
+technology: pyspark
+category: transformations
+url: https://www.geeksforgeeks.org/python/pyspark-udf-of-maptype/
+tags:
+- pyspark
+- udf
+- maptype
+status: collected

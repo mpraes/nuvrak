@@ -1,0 +1,10 @@
+name: PySpark Add Constant Column
+type: reference
+technology: pyspark
+category: transformations
+url: https://www.geeksforgeeks.org/python/how-to-add-a-constant-column-in-a-pyspark-dataframe/
+tags:
+- pyspark
+- columns
+- lit
+status: collected

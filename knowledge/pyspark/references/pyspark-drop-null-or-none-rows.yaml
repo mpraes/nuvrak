@@ -1,0 +1,10 @@
+name: PySpark Drop NULL or None Rows
+type: reference
+technology: pyspark
+category: transformations
+url: https://www.geeksforgeeks.org/python/pyspark-dataframe-drop-rows-with-null-or-none-values/
+tags:
+- pyspark
+- cleaning
+- nulls
+status: collected

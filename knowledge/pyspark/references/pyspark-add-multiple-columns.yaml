@@ -1,0 +1,10 @@
+name: PySpark Add Multiple Columns
+type: reference
+technology: pyspark
+category: transformations
+url: https://www.geeksforgeeks.org/python/how-to-add-multiple-columns-in-pyspark-dataframes/
+tags:
+- pyspark
+- columns
+- withColumn
+status: collected

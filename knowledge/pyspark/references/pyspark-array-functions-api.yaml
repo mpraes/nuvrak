@@ -1,0 +1,10 @@
+name: PySpark Array Functions API
+type: reference
+technology: pyspark
+category: transformations
+url: http://mng.bz/5Kj1
+tags:
+- pyspark
+- arrays
+- functions
+status: collected

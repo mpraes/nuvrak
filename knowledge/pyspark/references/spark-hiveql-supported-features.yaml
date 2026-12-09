@@ -1,0 +1,10 @@
+name: Spark HiveQL Supported Features
+type: reference
+technology: pyspark
+category: transformations
+url: http://mng.bz/nYMg
+tags:
+- pyspark
+- sql
+- hiveql
+status: collected

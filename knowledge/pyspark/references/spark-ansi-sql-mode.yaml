@@ -1,0 +1,10 @@
+name: Spark ANSI SQL Mode
+type: reference
+technology: pyspark
+category: transformations
+url: http://mng.bz/oapr
+tags:
+- pyspark
+- sql
+- ansi
+status: collected

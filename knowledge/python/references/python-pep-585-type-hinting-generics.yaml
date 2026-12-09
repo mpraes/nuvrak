@@ -1,0 +1,10 @@
+name: Python PEP 585 Type Hinting Generics
+type: reference
+technology: python
+category: functions
+url: https://www.python.org/dev/peps/pep-0585/
+tags:
+- python
+- typing
+- generics
+status: collected

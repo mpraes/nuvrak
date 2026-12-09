@@ -1,0 +1,10 @@
+name: PySpark Change Column Names
+type: reference
+technology: pyspark
+category: transformations
+url: https://www.geeksforgeeks.org/python/how-to-change-dataframe-column-names-in-pyspark/
+tags:
+- pyspark
+- columns
+- rename
+status: collected

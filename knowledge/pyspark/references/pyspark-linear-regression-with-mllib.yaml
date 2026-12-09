@@ -1,0 +1,10 @@
+name: PySpark Linear Regression with MLlib
+type: reference
+technology: pyspark
+category: transformations
+url: https://www.geeksforgeeks.org/python/pyspark-linear-regression-using-apache-mllib/
+tags:
+- pyspark
+- mllib
+- regression
+status: collected

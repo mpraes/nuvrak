@@ -1,0 +1,10 @@
+name: PySpark Add Column from Other Columns
+type: reference
+technology: pyspark
+category: transformations
+url: https://www.geeksforgeeks.org/python/pyspark-dataframe-add-column-based-on-other-columns/
+tags:
+- pyspark
+- columns
+- transformations
+status: collected

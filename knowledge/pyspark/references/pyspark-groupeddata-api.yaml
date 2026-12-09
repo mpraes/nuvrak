@@ -1,0 +1,10 @@
+name: PySpark GroupedData API
+type: reference
+technology: pyspark
+category: aggregations
+url: http://mng.bz/aDoJ
+tags:
+- pyspark
+- groupby
+- aggregations
+status: collected

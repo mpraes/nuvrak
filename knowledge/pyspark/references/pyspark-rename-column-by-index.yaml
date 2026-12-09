@@ -1,0 +1,10 @@
+name: PySpark Rename Column by Index
+type: reference
+technology: pyspark
+category: transformations
+url: https://www.geeksforgeeks.org/python/how-to-rename-a-pyspark-dataframe-column-by-index/
+tags:
+- pyspark
+- columns
+- rename
+status: collected

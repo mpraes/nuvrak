@@ -162,6 +162,34 @@ def test_add_snippet_command_creates_snippet(tmp_path, monkeypatch):
     assert 'df1.join(df2, on=["id", "date"], how="inner")' in content
 
 
+def test_add_snippet_unescapes_inline_newlines(tmp_path, monkeypatch):
+    monkeypatch.setattr(cli, "KNOWLEDGE_DIR", tmp_path)
+    patch_console(monkeypatch)
+
+    result = runner.invoke(
+        cli.app,
+        [
+            "add-snippet",
+            "--name",
+            "MLlib Pipeline",
+            "--technology",
+            "pyspark",
+            "--category",
+            "transformations",
+            "--language",
+            "python",
+            "--code",
+            "StringIndexer()\\nVectorAssembler()\\nPipeline()",
+        ],
+    )
+
+    assert result.exit_code == 0
+    snippet_path = tmp_path / "pyspark" / "snippets" / "mllib-pipeline.py"
+    content = snippet_path.read_text(encoding="utf-8")
+    assert "\\n" not in content
+    assert "StringIndexer()\nVectorAssembler()\nPipeline()\n" in content
+
+
 def test_add_cheatsheet_command_creates_yaml_and_md(tmp_path, monkeypatch):
     monkeypatch.setattr(cli, "KNOWLEDGE_DIR", tmp_path)
     buffer = patch_console(monkeypatch)

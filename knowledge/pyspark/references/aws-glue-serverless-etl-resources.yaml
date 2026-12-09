@@ -1,0 +1,11 @@
+name: AWS Glue Serverless ETL Resources
+type: reference
+technology: pyspark
+category: performance
+url: https://aws.amazon.com/glue/resources/
+tags:
+- pyspark
+- aws
+- glue
+- cloud
+status: collected

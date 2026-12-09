@@ -1,0 +1,11 @@
+name: Google Cloud Dataproc Docs
+type: reference
+technology: pyspark
+category: performance
+url: https://cloud.google.com/dataproc/docs
+tags:
+- pyspark
+- gcp
+- dataproc
+- cloud
+status: collected

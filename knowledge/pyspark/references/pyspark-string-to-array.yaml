@@ -1,0 +1,11 @@
+name: PySpark String to Array
+type: reference
+technology: pyspark
+category: transformations
+url: https://www.geeksforgeeks.org/python/convert-comma-separated-string-to-array-in-pyspark-dataframe/
+tags:
+- pyspark
+- string
+- array
+- split
+status: collected

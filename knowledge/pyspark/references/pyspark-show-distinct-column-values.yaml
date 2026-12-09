@@ -1,0 +1,10 @@
+name: PySpark Show Distinct Column Values
+type: reference
+technology: pyspark
+category: dataframe
+url: https://www.geeksforgeeks.org/python/show-distinct-column-values-in-pyspark-dataframe/
+tags:
+- pyspark
+- distinct
+- select
+status: collected

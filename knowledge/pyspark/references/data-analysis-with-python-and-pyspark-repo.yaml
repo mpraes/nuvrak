@@ -1,0 +1,11 @@
+name: Data Analysis with Python and PySpark Repo
+type: reference
+technology: pyspark
+category: dataframe
+url: https://github.com/jonesberg/DataAnalysisWithPythonAndPySpark
+tags:
+- pyspark
+- book
+- examples
+- github
+status: collected

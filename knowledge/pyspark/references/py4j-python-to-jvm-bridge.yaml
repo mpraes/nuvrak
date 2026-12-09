@@ -1,0 +1,10 @@
+name: Py4J Python to JVM Bridge
+type: reference
+technology: pyspark
+category: performance
+url: https://www.py4j.org/
+tags:
+- pyspark
+- jvm
+- py4j
+status: collected

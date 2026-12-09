@@ -1,0 +1,10 @@
+name: Databricks Community Edition
+type: reference
+technology: databricks
+category: workflows
+url: https://community.cloud.databricks.com/login.html
+tags:
+- databricks
+- spark
+- cloud
+status: collected

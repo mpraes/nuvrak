@@ -1,0 +1,10 @@
+name: Spark BigQuery Connector GitHub
+type: reference
+technology: pyspark
+category: dataframe
+url: http://mng.bz/aDZz
+tags:
+- pyspark
+- bigquery
+- connector
+status: collected

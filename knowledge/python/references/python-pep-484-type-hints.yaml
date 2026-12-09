@@ -1,0 +1,10 @@
+name: Python PEP 484 Type Hints
+type: reference
+technology: python
+category: functions
+url: https://www.python.org/dev/peps/pep-0484/
+tags:
+- python
+- typing
+- udf
+status: collected

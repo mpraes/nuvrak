@@ -1,0 +1,10 @@
+name: PySpark Filter NULL Columns
+type: reference
+technology: pyspark
+category: transformations
+url: https://www.geeksforgeeks.org/python/filter-pyspark-dataframe-columns-with-none-or-null-values/
+tags:
+- pyspark
+- filter
+- nulls
+status: collected

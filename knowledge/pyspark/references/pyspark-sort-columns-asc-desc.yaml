@@ -1,0 +1,10 @@
+name: PySpark Sort Columns Asc Desc
+type: reference
+technology: pyspark
+category: transformations
+url: https://www.geeksforgeeks.org/python/sort-the-pyspark-dataframe-columns-by-ascending-or-descending-order/
+tags:
+- pyspark
+- sorting
+- order
+status: collected

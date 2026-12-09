@@ -1,0 +1,10 @@
+name: PySpark Sort List Using UDF
+type: reference
+technology: pyspark
+category: transformations
+url: https://www.geeksforgeeks.org/python/udf-to-sort-list-in-pyspark/
+tags:
+- pyspark
+- udf
+- sorting
+status: collected

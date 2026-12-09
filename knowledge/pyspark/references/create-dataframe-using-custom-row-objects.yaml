@@ -1,0 +1,10 @@
+name: Create DataFrame Using Custom Row Objects
+type: reference
+technology: pyspark
+category: dataframe
+url: https://www.geeksforgeeks.org/python/custom-row-list-of-customtypes-to-pyspark-dataframe/
+tags:
+- pyspark
+- dataframe
+- row
+status: collected

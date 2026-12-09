@@ -1,0 +1,10 @@
+name: PySpark Use isNotNull
+type: reference
+technology: pyspark
+category: transformations
+url: https://www.geeksforgeeks.org/python/how-to-use-is-not-null-in-pyspark/
+tags:
+- pyspark
+- filter
+- isNotNull
+status: collected

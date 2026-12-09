@@ -1,0 +1,10 @@
+name: Create DataFrame from Multiple Lists
+type: reference
+technology: pyspark
+category: dataframe
+url: https://www.geeksforgeeks.org/python/how-to-create-a-pyspark-dataframe-from-multiple-lists/
+tags:
+- pyspark
+- dataframe
+- lists
+status: collected

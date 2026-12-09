@@ -1,0 +1,11 @@
+name: AWS EMR Spark Resources
+type: reference
+technology: pyspark
+category: performance
+url: https://aws.amazon.com/emr/resources/
+tags:
+- pyspark
+- aws
+- emr
+- cloud
+status: collected

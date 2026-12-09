@@ -1,0 +1,10 @@
+name: PySpark collect Function
+type: reference
+technology: pyspark
+category: dataframe
+url: https://www.geeksforgeeks.org/python/pyspark-collect-retrieve-data-from-dataframe/
+tags:
+- pyspark
+- collect
+- actions
+status: collected

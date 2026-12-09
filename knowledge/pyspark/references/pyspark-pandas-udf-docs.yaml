@@ -1,0 +1,10 @@
+name: PySpark Pandas UDF Docs
+type: reference
+technology: pyspark
+category: transformations
+url: http://mng.bz/5KZz
+tags:
+- pyspark
+- pandas-udf
+- udf
+status: collected

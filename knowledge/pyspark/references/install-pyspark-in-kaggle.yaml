@@ -1,0 +1,10 @@
+name: Install PySpark in Kaggle
+type: reference
+technology: pyspark
+category: dataframe
+url: https://www.geeksforgeeks.org/installation-guide/how-to-install-pyspark-in-kaggle/
+tags:
+- pyspark
+- setup
+- kaggle
+status: collected
