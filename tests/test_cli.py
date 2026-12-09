@@ -1,0 +1,127 @@
+
+from io import StringIO
+
+from rich.console import Console
+from typer.testing import CliRunner
+
+from nuvrak import cli
+
+runner = CliRunner()
+
+
+def create_reference(root):
+    """Create a reference resource in a temporary knowledge directory."""
+    resource_dir = root / "pyspark" / "references"
+    resource_dir.mkdir(parents=True)
+
+    resource_file = resource_dir / "functions.yaml"
+    resource_file.write_text(
+        """
+name: PySpark SQL Functions
+type: reference
+technology: pyspark
+category: functions
+tags:
+  - pyspark
+  - sql
+  - functions
+description: PySpark SQL functions reference.
+url: https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/functions.html
+status: collected
+""".strip(),
+        encoding="utf-8",
+    )
+
+
+def create_sql_snippet(root):
+    """Create a SQL snippet in a temporary knowledge directory."""
+    snippet_dir = root / "sql" / "snippets"
+    snippet_dir.mkdir(parents=True)
+
+    snippet_file = snippet_dir / "rank.sql"
+    snippet_file.write_text(
+        """
+/*
+Rank
+
+Category: window-functions
+Tags: ranking, dense-rank
+Status: collected
+
+Calculate ranking values using SQL window functions.
+*/
+
+SELECT
+    employee_id,
+    DENSE_RANK() OVER (
+        ORDER BY salary DESC
+    ) AS salary_rank
+FROM employees;
+""".strip(),
+        encoding="utf-8",
+    )
+
+
+def patch_console(monkeypatch):
+    """Capture Rich console output."""
+    buffer = StringIO()
+    monkeypatch.setattr(
+        cli,
+        "console",
+        Console(file=buffer, force_terminal=False, width=120, no_color=True),
+    )
+    return buffer
+
+
+def test_show_prints_resource_details(tmp_path, monkeypatch):
+    create_reference(tmp_path)
+    monkeypatch.setattr(cli, "KNOWLEDGE_DIR", tmp_path)
+    buffer = patch_console(monkeypatch)
+
+    result = runner.invoke(cli.app, ["show", "PySpark SQL Functions"])
+
+    assert result.exit_code == 0
+    output = buffer.getvalue()
+    assert "PySpark SQL Functions" in output
+    assert "pyspark" in output
+    assert "reference" in output
+    assert "functions" in output
+    assert "collected" in output
+    assert "pyspark, sql, functions" in output
+    assert (
+        "https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/functions.html"
+        in output
+    )
+
+
+def test_read_prints_resource_content(tmp_path, monkeypatch):
+    create_sql_snippet(tmp_path)
+    monkeypatch.setattr(cli, "KNOWLEDGE_DIR", tmp_path)
+    buffer = patch_console(monkeypatch)
+
+    result = runner.invoke(cli.app, ["read", "Rank"])
+
+    assert result.exit_code == 0
+    output = buffer.getvalue()
+    assert "DENSE_RANK()" in output
+    assert "ORDER BY salary DESC" in output
+    assert "FROM employees" in output
+
+
+def test_read_returns_error_for_unknown_resource(tmp_path, monkeypatch):
+    monkeypatch.setattr(cli, "KNOWLEDGE_DIR", tmp_path)
+
+    result = runner.invoke(cli.app, ["read", "Unknown Resource"])
+
+    assert result.exit_code == 1
+    assert "Resource not found" in result.output
+
+
+def test_read_returns_error_when_content_is_unavailable(tmp_path, monkeypatch):
+    create_reference(tmp_path)
+    monkeypatch.setattr(cli, "KNOWLEDGE_DIR", tmp_path)
+
+    result = runner.invoke(cli.app, ["read", "PySpark SQL Functions"])
+
+    assert result.exit_code == 1
+    assert "No content available" in result.output

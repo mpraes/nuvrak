@@ -1,0 +1,12 @@
+name: PySpark DataFrame API
+type: reference
+technology: pyspark
+category: dataframe
+url: https://spark.apache.org/docs/latest/api/python/reference/pyspark.sql/dataframe.html
+tags:
+- pyspark
+- dataframe
+- api
+- spark-sql
+- data-engineering
+status: collected
