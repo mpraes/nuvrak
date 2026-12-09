@@ -1,0 +1,10 @@
+name: PySpark Pivot Function
+type: reference
+technology: pyspark
+category: transformations
+url: https://www.geeksforgeeks.org/python/python-pyspark-pivot-function/
+tags:
+- pyspark
+- pivot
+- transformations
+status: collected

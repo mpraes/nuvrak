@@ -1,0 +1,10 @@
+name: PySpark GroupBy and Aggregations
+type: reference
+technology: pyspark
+category: aggregations
+url: https://www.geeksforgeeks.org/python/pyspark-groupby-dataframe-with-aggregation-or-count/
+tags:
+- pyspark
+- groupby
+- aggregations
+status: collected

@@ -1,0 +1,11 @@
+name: PySpark Clean Data with dropna
+type: reference
+technology: pyspark
+category: transformations
+url: https://www.geeksforgeeks.org/python/cleaning-data-with-dropna-in-pyspark/
+tags:
+- pyspark
+- cleaning
+- nulls
+- dropna
+status: collected

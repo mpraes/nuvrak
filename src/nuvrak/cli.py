@@ -1,3 +1,4 @@
+from pathlib import Path
 from typing import Annotated
 
 import typer
@@ -6,7 +7,7 @@ from rich.table import Table
 from nuvrak.core.loader import load_all_metadata
 from nuvrak.core.reader import get_metadata, read_content
 from nuvrak.core.search import search_metadata
-from nuvrak.core.writer import save_metadata
+from nuvrak.core.writer import save_cheatsheet, save_metadata, save_snippet
 from nuvrak.paths import KNOWLEDGE_DIR
 from nuvrak.ui import console
 
@@ -169,3 +170,94 @@ def add_reference(
         raise typer.Exit(code=1) from exc
 
     console.print(f"[green]Reference saved:[/green] {path}")
+
+
+def _parse_tags(tags: str | None) -> list[str]:
+    if not tags:
+        return []
+    return [tag.strip() for tag in tags.split(",") if tag.strip()]
+
+
+@app.command("add-snippet")
+def add_snippet(
+    name: Annotated[str, typer.Option()],
+    technology: Annotated[str, typer.Option()],
+    category: Annotated[str, typer.Option()],
+    language: Annotated[str, typer.Option()],
+    tags: Annotated[str | None, typer.Option()] = None,
+    description: Annotated[str, typer.Option()] = "",
+    code: Annotated[str | None, typer.Option()] = None,
+    file: Annotated[Path | None, typer.Option()] = None,
+) -> None:
+    """Register a Python or SQL code snippet."""
+
+    if code is not None and file is not None:
+        console.print("[red]Use either --code or --file, not both.[/red]")
+        raise typer.Exit(code=1)
+
+    snippet_code = code or ""
+    if file is not None:
+        if not file.exists():
+            console.print(f"[red]File not found:[/red] {file}")
+            raise typer.Exit(code=1)
+        snippet_code = file.read_text(encoding="utf-8")
+
+    data = {
+        "name": name,
+        "type": "snippet",
+        "technology": technology,
+        "category": category,
+        "tags": _parse_tags(tags),
+        "description": description,
+        "status": "collected",
+    }
+
+    try:
+        path = save_snippet(KNOWLEDGE_DIR, data, language.lower(), code=snippet_code)
+    except (ValueError, FileExistsError) as exc:
+        console.print(f"[red]{exc}[/red]")
+        raise typer.Exit(code=1) from exc
+
+    console.print(f"[green]Snippet saved:[/green] {path}")
+
+
+@app.command("add-cheatsheet")
+def add_cheatsheet(
+    name: Annotated[str, typer.Option()],
+    technology: Annotated[str, typer.Option()],
+    category: Annotated[str, typer.Option()],
+    tags: Annotated[str | None, typer.Option()] = None,
+    description: Annotated[str, typer.Option()] = "",
+    content: Annotated[str | None, typer.Option()] = None,
+    file: Annotated[Path | None, typer.Option()] = None,
+) -> None:
+    """Register a code cheatsheet with optional Markdown content."""
+
+    if content is not None and file is not None:
+        console.print("[red]Use either --content or --file, not both.[/red]")
+        raise typer.Exit(code=1)
+
+    cheatsheet_content = content
+    if file is not None:
+        if not file.exists():
+            console.print(f"[red]File not found:[/red] {file}")
+            raise typer.Exit(code=1)
+        cheatsheet_content = file.read_text(encoding="utf-8")
+
+    data = {
+        "name": name,
+        "type": "cheatsheet",
+        "technology": technology,
+        "category": category,
+        "tags": _parse_tags(tags),
+        "description": description,
+        "status": "collected",
+    }
+
+    try:
+        path = save_cheatsheet(KNOWLEDGE_DIR, data, content=cheatsheet_content)
+    except (ValueError, FileExistsError) as exc:
+        console.print(f"[red]{exc}[/red]")
+        raise typer.Exit(code=1) from exc
+
+    console.print(f"[green]Cheatsheet saved:[/green] {path}")

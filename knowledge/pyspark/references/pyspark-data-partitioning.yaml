@@ -1,0 +1,10 @@
+name: PySpark Data Partitioning
+type: reference
+technology: pyspark
+category: performance
+url: https://www.geeksforgeeks.org/python/data-partitioning-in-pyspark/
+tags:
+- pyspark
+- partitioning
+- performance
+status: collected

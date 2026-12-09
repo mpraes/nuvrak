@@ -125,3 +125,69 @@ def test_read_returns_error_when_content_is_unavailable(tmp_path, monkeypatch):
 
     assert result.exit_code == 1
     assert "No content available" in result.output
+
+
+def test_add_snippet_command_creates_snippet(tmp_path, monkeypatch):
+    monkeypatch.setattr(cli, "KNOWLEDGE_DIR", tmp_path)
+    buffer = patch_console(monkeypatch)
+
+    result = runner.invoke(
+        cli.app,
+        [
+            "add-snippet",
+            "--name",
+            "PySpark Multi Column Join",
+            "--technology",
+            "pyspark",
+            "--category",
+            "joins",
+            "--language",
+            "python",
+            "--tags",
+            "pyspark,joins,multi-column",
+            "--description",
+            "Join two DataFrames on multiple columns.",
+            "--code",
+            'df1.join(df2, on=["id", "date"], how="inner")',
+        ],
+    )
+
+    assert result.exit_code == 0
+    assert "Snippet saved:" in buffer.getvalue()
+
+    snippet_path = tmp_path / "pyspark" / "snippets" / "pyspark-multi-column-join.py"
+    assert snippet_path.exists()
+    content = snippet_path.read_text(encoding="utf-8")
+    assert "PySpark Multi Column Join" in content
+    assert 'df1.join(df2, on=["id", "date"], how="inner")' in content
+
+
+def test_add_cheatsheet_command_creates_yaml_and_md(tmp_path, monkeypatch):
+    monkeypatch.setattr(cli, "KNOWLEDGE_DIR", tmp_path)
+    buffer = patch_console(monkeypatch)
+
+    result = runner.invoke(
+        cli.app,
+        [
+            "add-cheatsheet",
+            "--name",
+            "PySpark Joins",
+            "--technology",
+            "pyspark",
+            "--category",
+            "joins",
+            "--tags",
+            "pyspark,joins",
+            "--content",
+            "# PySpark Joins\n\n`df1.join(df2, on=['id'])`",
+        ],
+    )
+
+    assert result.exit_code == 0
+    assert "Cheatsheet saved:" in buffer.getvalue()
+
+    yaml_path = tmp_path / "pyspark" / "cheatsheets" / "pyspark-joins.yaml"
+    md_path = tmp_path / "pyspark" / "cheatsheets" / "pyspark-joins.md"
+    assert yaml_path.exists()
+    assert md_path.exists()
+    assert "# PySpark Joins" in md_path.read_text(encoding="utf-8")

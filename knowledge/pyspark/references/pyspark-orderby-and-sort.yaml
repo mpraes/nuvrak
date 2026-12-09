@@ -1,0 +1,10 @@
+name: PySpark orderBy and sort
+type: reference
+technology: pyspark
+category: transformations
+url: https://www.geeksforgeeks.org/python/pyspark-orderby-and-sort/
+tags:
+- pyspark
+- sorting
+- orderby
+status: collected

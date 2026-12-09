@@ -45,7 +45,12 @@ def save_metadata(root: Path, data: dict) -> Path:
     return output_path
 
 
-def save_snippet(root: Path, data: dict, language: str) -> Path:
+def save_snippet(
+    root: Path,
+    data: dict,
+    language: str,
+    code: str = "",
+) -> Path:
     """Validate and save a Python or SQL snippet with embedded metadata."""
 
     if language not in {"python", "sql"}:
@@ -81,6 +86,48 @@ def save_snippet(root: Path, data: dict, language: str) -> Path:
     else:
         content = f"/*\n{header}*/\n\n"
 
+    if code.strip():
+        content = f"{content}{code.rstrip()}\n"
+
     output_path.write_text(content, encoding="utf-8")
     return output_path
+
+
+def save_cheatsheet(
+    root: Path,
+    data: dict,
+    content: str | None = None,
+) -> Path:
+    """Validate and save a cheatsheet YAML file and optional Markdown content."""
+
+    data["type"] = "cheatsheet"
+    validate_metadata(data)
+
+    technology = data["technology"].lower()
+    slug = generate_slug(data["name"])
+
+    output_dir = root / technology / "cheatsheets"
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    yaml_path = output_dir / f"{slug}.yaml"
+    md_path = output_dir / f"{slug}.md"
+
+    if yaml_path.exists():
+        raise FileExistsError(f"Cheatsheet already exists: {yaml_path}")
+
+    if content is not None and md_path.exists():
+        raise FileExistsError(f"Cheatsheet content already exists: {md_path}")
+
+    with yaml_path.open("w", encoding="utf-8") as file:
+        yaml.safe_dump(
+            data,
+            file,
+            allow_unicode=True,
+            sort_keys=False,
+        )
+
+    if content is not None:
+        md_path.write_text(f"{content.rstrip()}\n", encoding="utf-8")
+
+    return yaml_path
 

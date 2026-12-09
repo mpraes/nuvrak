@@ -1,0 +1,10 @@
+name: Convert PySpark RDD to DataFrame
+type: reference
+technology: pyspark
+category: dataframe
+url: https://www.geeksforgeeks.org/python/convert-pyspark-rdd-to-dataframe/
+tags:
+- pyspark
+- rdd
+- dataframe
+status: collected

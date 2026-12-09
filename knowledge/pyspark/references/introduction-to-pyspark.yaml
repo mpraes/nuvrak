@@ -1,0 +1,10 @@
+name: Introduction to PySpark
+type: reference
+technology: pyspark
+category: dataframe
+url: https://www.geeksforgeeks.org/data-science/introduction-pyspark-distributed-computing-apache-spark/
+tags:
+- pyspark
+- basics
+- distributed-computing
+status: collected

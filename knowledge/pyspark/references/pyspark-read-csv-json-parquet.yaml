@@ -1,0 +1,11 @@
+name: PySpark Read CSV JSON Parquet
+type: reference
+technology: pyspark
+category: dataframe
+url: https://www.geeksforgeeks.org/python/pyspark-read-csv-file-into-dataframe/
+tags:
+- pyspark
+- dataframe
+- io
+- csv
+status: collected

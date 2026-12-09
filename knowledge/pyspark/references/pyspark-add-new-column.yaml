@@ -1,0 +1,10 @@
+name: PySpark Add New Column
+type: reference
+technology: pyspark
+category: transformations
+url: https://www.geeksforgeeks.org/python/how-to-add-a-new-column-to-a-pyspark-dataframe/
+tags:
+- pyspark
+- columns
+- transformations
+status: collected

@@ -1,0 +1,10 @@
+name: PySpark Apply Custom Schema
+type: reference
+technology: pyspark
+category: dataframe
+url: https://www.geeksforgeeks.org/python/pyspark-apply-custom-schema-to-a-dataframe/
+tags:
+- pyspark
+- schema
+- dataframe
+status: collected

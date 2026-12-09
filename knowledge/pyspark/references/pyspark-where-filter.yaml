@@ -1,0 +1,10 @@
+name: PySpark Where Filter
+type: reference
+technology: pyspark
+category: transformations
+url: https://www.geeksforgeeks.org/python/pyspark-dataframe-where-filter/
+tags:
+- pyspark
+- filter
+- where
+status: collected

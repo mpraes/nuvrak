@@ -1,0 +1,11 @@
+name: Show Partitions on PySpark RDD
+type: reference
+technology: pyspark
+category: performance
+url: https://www.geeksforgeeks.org/python/show-partitions-on-a-pyspark-rdd/
+tags:
+- pyspark
+- rdd
+- partitions
+- performance
+status: collected

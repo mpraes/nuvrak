@@ -1,0 +1,10 @@
+name: PySpark Join on Multiple Columns
+type: reference
+technology: pyspark
+category: joins
+url: https://www.geeksforgeeks.org/python/how-to-join-on-multiple-columns-in-pyspark/
+tags:
+- pyspark
+- joins
+- multi-column
+status: collected
