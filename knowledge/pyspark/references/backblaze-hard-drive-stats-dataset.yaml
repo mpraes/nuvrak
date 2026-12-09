@@ -1,0 +1,10 @@
+name: Backblaze Hard Drive Stats Dataset
+type: reference
+technology: pyspark
+category: dataframe
+url: http://mng.bz/4jZa
+tags:
+- dataset
+- backblaze
+- csv
+status: collected

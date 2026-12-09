@@ -1,0 +1,10 @@
+name: Kaggle EpiRecipes ML Dataset
+type: reference
+technology: pyspark
+category: dataframe
+url: https://www.kaggle.com/hugodarwood/epirecipes
+tags:
+- dataset
+- kaggle
+- ml
+status: collected

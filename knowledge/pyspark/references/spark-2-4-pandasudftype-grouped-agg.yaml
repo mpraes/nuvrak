@@ -1,0 +1,10 @@
+name: Spark 2.4 PandasUDFType GROUPED_AGG
+type: reference
+technology: pyspark
+category: aggregations
+url: http://mng.bz/6Zmy
+tags:
+- pyspark
+- pandas-udf
+- spark2
+status: collected

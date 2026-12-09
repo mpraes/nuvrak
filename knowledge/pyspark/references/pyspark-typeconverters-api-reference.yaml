@@ -1,0 +1,11 @@
+name: PySpark TypeConverters API Reference
+type: reference
+technology: pyspark
+category: transformations
+url: http://mng.bz/M2vn
+tags:
+- pyspark
+- mllib
+- params
+- types
+status: collected

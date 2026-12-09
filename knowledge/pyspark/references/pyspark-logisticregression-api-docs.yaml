@@ -1,0 +1,10 @@
+name: PySpark LogisticRegression API Docs
+type: reference
+technology: pyspark
+category: transformations
+url: http://mng.bz/XWr6
+tags:
+- pyspark
+- mllib
+- logistic-regression
+status: collected

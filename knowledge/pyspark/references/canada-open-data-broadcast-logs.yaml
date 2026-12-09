@@ -1,0 +1,10 @@
+name: Canada Open Data Broadcast Logs
+type: reference
+technology: pyspark
+category: dataframe
+url: http://mng.bz/y4YJ
+tags:
+- dataset
+- csv
+- broadcast
+status: collected

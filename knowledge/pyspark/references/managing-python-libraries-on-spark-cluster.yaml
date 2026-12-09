@@ -1,0 +1,10 @@
+name: Managing Python Libraries on Spark Cluster
+type: reference
+technology: pyspark
+category: performance
+url: http://mng.bz/nYrK
+tags:
+- pyspark
+- cluster
+- dependencies
+status: collected

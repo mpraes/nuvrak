@@ -1,0 +1,10 @@
+name: JSON RFC 8259 Specification
+type: reference
+technology: pyspark
+category: dataframe
+url: https://datatracker.ietf.org/doc/html/rfc8259
+tags:
+- json
+- rfc
+- spec
+status: collected

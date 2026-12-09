@@ -1,0 +1,10 @@
+name: pandas Series PyArrow Serialization
+type: reference
+technology: pyspark
+category: performance
+url: http://mng.bz/g41l
+tags:
+- pandas
+- pyarrow
+- serialization
+status: collected

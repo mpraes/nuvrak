@@ -1,0 +1,11 @@
+name: PySpark split() Source Reference
+type: reference
+technology: pyspark
+category: transformations
+url: http://mng.bz/oa4D
+tags:
+- pyspark
+- split
+- jvm
+- source
+status: collected

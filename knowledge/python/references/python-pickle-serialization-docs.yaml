@@ -1,0 +1,10 @@
+name: Python Pickle Serialization Docs
+type: reference
+technology: python
+category: file-io
+url: http://mng.bz/M2X7
+tags:
+- python
+- pickle
+- rdd
+status: collected

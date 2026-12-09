@@ -1,0 +1,10 @@
+name: Learning from Imbalanced Data Paper
+type: reference
+technology: pyspark
+category: transformations
+url: http://mng.bz/W7Yd
+tags:
+- ml
+- imbalanced-data
+- classification
+status: collected

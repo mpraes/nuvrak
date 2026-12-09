@@ -1,0 +1,10 @@
+name: Read JSON from RDD in PySpark
+type: reference
+technology: pyspark
+category: dataframe
+url: http://mng.bz/g41E
+tags:
+- pyspark
+- json
+- rdd
+status: collected

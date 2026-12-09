@@ -1,0 +1,10 @@
+name: pandas Official Documentation
+type: reference
+technology: python
+category: data-structures
+url: http://pandas.pydata.org
+tags:
+- pandas
+- python
+- dataframe
+status: collected

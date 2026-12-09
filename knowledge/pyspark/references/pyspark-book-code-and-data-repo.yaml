@@ -1,0 +1,11 @@
+name: PySpark Book Code and Data Repo
+type: reference
+technology: pyspark
+category: dataframe
+url: http://mng.bz/6ZOR
+tags:
+- pyspark
+- book
+- datasets
+- code
+status: collected

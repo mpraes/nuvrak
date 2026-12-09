@@ -1,0 +1,10 @@
+name: TV Maze Silicon Valley JSON API
+type: reference
+technology: pyspark
+category: dataframe
+url: http://mng.bz/g4oR
+tags:
+- dataset
+- json
+- api
+status: collected

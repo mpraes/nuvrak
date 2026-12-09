@@ -1,0 +1,10 @@
+name: Spark JIRA SPARK-32333 Master Terminology
+type: reference
+technology: pyspark
+category: performance
+url: https://issues.apache.org/jira/browse/SPARK-32333
+tags:
+- spark
+- jira
+- terminology
+status: collected
