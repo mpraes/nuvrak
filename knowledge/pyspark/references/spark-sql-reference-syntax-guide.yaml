@@ -1,0 +1,10 @@
+name: Spark SQL Reference Syntax Guide
+type: reference
+technology: pyspark
+category: transformations
+url: https://spark.apache.org/docs/latest/sql-ref-syntax.html
+tags:
+- spark-sql
+- syntax
+- reference
+status: collected

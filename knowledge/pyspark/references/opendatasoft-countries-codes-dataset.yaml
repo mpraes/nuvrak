@@ -1,0 +1,10 @@
+name: OpenDataSoft Countries Codes Dataset
+type: reference
+technology: pyspark
+category: dataframe
+url: https://public.opendatasoft.com/explore/dataset/countries-codes/information/
+tags:
+- dataset
+- countries
+- lookup
+status: collected

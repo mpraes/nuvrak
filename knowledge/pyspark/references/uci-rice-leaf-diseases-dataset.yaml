@@ -1,0 +1,10 @@
+name: UCI Rice Leaf Diseases Dataset
+type: reference
+technology: pyspark
+category: dataframe
+url: https://archive.ics.uci.edu/ml/datasets/Rice+Leaf+Diseases
+tags:
+- dataset
+- images
+- uci
+status: collected

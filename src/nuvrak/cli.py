@@ -6,7 +6,7 @@ from rich.table import Table
 
 from nuvrak.core.loader import load_all_metadata
 from nuvrak.core.reader import get_metadata, read_content
-from nuvrak.core.search import search_metadata
+from nuvrak.core.store import KnowledgeStore
 from nuvrak.core.writer import save_cheatsheet, save_metadata, save_snippet
 from nuvrak.paths import KNOWLEDGE_DIR
 from nuvrak.ui import console
@@ -29,6 +29,33 @@ def main(ctx: typer.Context) -> None:
 
 
 @app.command()
+def serve(
+    host: Annotated[
+        str,
+        typer.Option("--host", help="Host address to bind the web server."),
+    ] = "127.0.0.1",
+    port: Annotated[
+        int,
+        typer.Option("--port", "-p", help="Port to listen on."),
+    ] = 8000,
+    open_browser: Annotated[
+        bool,
+        typer.Option("--open/--no-open", help="Open the web UI in the default browser."),
+    ] = False,
+) -> None:
+    """Start the local Nuvrak web server for fast search and browsing."""
+
+    from nuvrak.web.server import serve as run_web_server
+
+    run_web_server(
+        KNOWLEDGE_DIR,
+        host=host,
+        port=port,
+        open_browser=open_browser,
+    )
+
+
+@app.command()
 def add() -> None:
     """Interactively register a new knowledge resource."""
 
@@ -39,19 +66,31 @@ def add() -> None:
 
 @app.command()
 def search(
-    query: str = typer.Argument(..., help="Search query"),
+    query: str = typer.Argument(
+        ...,
+        help="Search query (supports tech:, cat:, tag:, type:, -exclude, and \"exact phrases\")",
+    ),
+    limit: Annotated[
+        int | None,
+        typer.Option("--limit", "-n", help="Maximum number of results to display."),
+    ] = None,
 ) -> None:
-    """Search snippets, references and cheatsheets."""
+    """Search metadata and full code/markdown content using SQLite FTS5."""
 
-    metadata = load_all_metadata(KNOWLEDGE_DIR)
-    results = search_metadata(metadata, query)
+    with KnowledgeStore(KNOWLEDGE_DIR) as store:
+        hits = store.search(query, limit=limit)
 
-    if not results:
+    if not hits:
         console.print("[yellow]No results found.[/yellow]")
         raise typer.Exit(code=0)
 
+    is_fuzzy = any(hit.fuzzy for hit in hits)
+    title = "[bold cyan]Search Results[/bold cyan]"
+    if is_fuzzy:
+        title += " [dim](fuzzy match)[/dim]"
+
     table = Table(
-        title="[bold cyan]Search Results[/bold cyan]",
+        title=title,
         title_justify="left",
         border_style="bright_black",
         header_style="bold white",
@@ -62,16 +101,41 @@ def search(
     table.add_column("Technology", style="green")
     table.add_column("Type", style="yellow")
     table.add_column("Category", style="white")
+    table.add_column("Match", style="dim", overflow="fold")
 
-    for item in results:
+    for hit in hits:
+        item = hit.metadata
+        if hit.match_snippet:
+            line_prefix = f"L{hit.match_line}: " if hit.match_line else ""
+            match_text = f"{line_prefix}{hit.match_snippet}"
+        elif hit.matched_in:
+            match_text = ", ".join(hit.matched_in)
+        else:
+            match_text = "-"
+
         table.add_row(
             item.name,
             item.technology,
             item.type,
             item.category,
+            match_text,
         )
 
     console.print(table)
+
+
+@app.command()
+def reindex() -> None:
+    """Rebuild the local SQLite FTS5 search index from disk."""
+
+    with KnowledgeStore(KNOWLEDGE_DIR, auto_sync=False) as store:
+        stats = store.rebuild()
+        db_location = store.db_path
+
+    console.print(
+        f"[green]Reindexed {stats.total} resources[/green] "
+        f"[dim]({db_location})[/dim]"
+    )
 
 
 @app.command()

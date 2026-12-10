@@ -1,0 +1,11 @@
+name: Delta Lake Deletes Updates and Merges
+type: reference
+technology: databricks
+category: delta-lake
+url: https://docs.delta.io/latest/delta-update.html#table-deletes-updates-and-merges
+tags:
+- delta-lake
+- merge
+- dml
+- upsert
+status: collected

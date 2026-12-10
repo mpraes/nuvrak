@@ -1,0 +1,10 @@
+name: UCI Census Income Dataset
+type: reference
+technology: pyspark
+category: dataframe
+url: https://archive.ics.uci.edu/ml/datasets/Census+Income
+tags:
+- dataset
+- census
+- ml
+status: collected

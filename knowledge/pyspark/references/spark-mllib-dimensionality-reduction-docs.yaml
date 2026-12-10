@@ -1,0 +1,11 @@
+name: Spark MLlib Dimensionality Reduction Docs
+type: reference
+technology: pyspark
+category: transformations
+url: https://spark.apache.org/docs/latest/mllib-dimensionality-reduction.html
+tags:
+- pyspark
+- mllib
+- pca
+- svd
+status: collected

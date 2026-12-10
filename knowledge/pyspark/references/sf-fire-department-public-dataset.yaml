@@ -1,0 +1,10 @@
+name: SF Fire Department Public Dataset
+type: reference
+technology: pyspark
+category: dataframe
+url: https://oreil.ly/iDzQK
+tags:
+- dataset
+- csv
+- learning-spark
+status: collected

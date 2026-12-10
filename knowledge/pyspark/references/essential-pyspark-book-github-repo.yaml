@@ -1,0 +1,11 @@
+name: Essential PySpark Book GitHub Repo
+type: reference
+technology: pyspark
+category: dataframe
+url: https://github.com/PacktPublishing/Essential-PySpark-for-Scalable-Data-Analytics
+tags:
+- pyspark
+- book
+- github
+- examples
+status: collected

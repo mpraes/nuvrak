@@ -1,0 +1,10 @@
+name: UCI Online Retail II Dataset
+type: reference
+technology: pyspark
+category: dataframe
+url: https://archive.ics.uci.edu/ml/datasets/Online+Retail+II
+tags:
+- dataset
+- retail
+- uci
+status: collected

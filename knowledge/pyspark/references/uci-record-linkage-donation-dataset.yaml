@@ -1,0 +1,11 @@
+name: UCI Record Linkage Donation Dataset
+type: reference
+technology: pyspark
+category: dataframe
+url: https://bit.ly/1Aoywaq
+tags:
+- dataset
+- record-linkage
+- uci
+- advanced-analytics
+status: collected

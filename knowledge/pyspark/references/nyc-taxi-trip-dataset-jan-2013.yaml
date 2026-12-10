@@ -1,0 +1,11 @@
+name: NYC Taxi Trip Dataset Jan 2013
+type: reference
+technology: pyspark
+category: dataframe
+url: https://storage.googleapis.com/aas-data-sets/trip_data_1.csv.zip
+tags:
+- dataset
+- geospatial
+- taxi
+- advanced-analytics
+status: collected

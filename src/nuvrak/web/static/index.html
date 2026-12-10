@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuvrak — Knowledge Search</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar navbar">
+      <div class="brand">
+        <span class="brand-mark">NUVRAK</span>
+        <span class="brand-sub">Toolbox</span>
+      </div>
+
+      <div class="search-wrap">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"></circle>
+          <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input
+          id="search-input"
+          type="search"
+          placeholder="Search titles, code, tags... (Enter copies selected)"
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Search knowledge base"
+        >
+        <button id="clear-search-btn" type="button" class="icon-btn hidden" title="Clear search" aria-label="Clear search">
+          &times;
+        </button>
+        <button id="help-btn" type="button" class="help-btn" title="Search operators &amp; shortcuts (?)" aria-label="Search help" aria-expanded="false">
+          ?
+        </button>
+        <kbd class="kbd-hint">/</kbd>
+
+        <div id="search-popover" class="search-popover hidden" role="dialog" aria-label="Search syntax and recent queries">
+          <div class="popover-section">
+            <div class="popover-title">Search operators <span class="popover-sub">(click to insert)</span></div>
+            <div class="operator-chips">
+              <button type="button" class="op-chip" data-insert="tech:pyspark "><code>tech:pyspark</code><span>technology</span></button>
+              <button type="button" class="op-chip" data-insert="tag:delta-lake "><code>tag:delta-lake</code><span>tag</span></button>
+              <button type="button" class="op-chip" data-insert="cat:joins "><code>cat:joins</code><span>category</span></button>
+              <button type="button" class="op-chip" data-insert="type:cheatsheet "><code>type:cheatsheet</code><span>type</span></button>
+              <button type="button" class="op-chip" data-insert="lang:sql "><code>lang:sql</code><span>language</span></button>
+              <button type="button" class="op-chip" data-insert="-rdd "><code>-rdd</code><span>exclude</span></button>
+              <button type="button" class="op-chip" data-insert='"window function" '><code>"phrase"</code><span>exact phrase</span></button>
+            </div>
+          </div>
+
+          <div id="recent-searches-section" class="popover-section hidden">
+            <div class="popover-title-row">
+              <span class="popover-title">Recent searches</span>
+              <button type="button" id="clear-recent-searches-btn" class="popover-clear-btn">Clear</button>
+            </div>
+            <div id="recent-searches-list" class="recent-chips"></div>
+          </div>
+
+          <div class="popover-section popover-shortcuts">
+            <span><kbd>Enter</kbd> Copy selected</span>
+            <span><kbd>Ctrl+Shift+C</kbd> Copy anywhere</span>
+            <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> Move</span>
+            <span><kbd>f</kbd> Favorite</span>
+            <span><kbd>Esc</kbd> Unfocus / Clear</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="stats-pill" class="stats-pill">Loading...</span>
+        <button id="reload-btn" type="button" class="btn-secondary" title="Reload knowledge files from disk">
+          <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          <span>Reload</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="filterbar" aria-label="Filters">
+      <div class="filter-group">
+        <button id="fav-filter-btn" type="button" class="chip chip-fav" title="Show saved favorites only">
+          <span aria-hidden="true">&#9733;</span>
+          <span>Saved</span>
+          <span id="fav-count" class="chip-count">0</span>
+        </button>
+      </div>
+
+      <div class="filter-divider"></div>
+
+      <div class="filter-group">
+        <span class="filter-label">Tech</span>
+        <div id="tech-chips" class="chip-row"></div>
+      </div>
+
+      <div class="filter-divider"></div>
+
+      <div class="filter-group">
+        <span class="filter-label">Type</span>
+        <div id="type-chips" class="chip-row"></div>
+      </div>
+
+      <div class="filter-divider"></div>
+
+      <div class="filter-group">
+        <label class="filter-label" for="category-select">Category</label>
+        <select id="category-select" class="filter-select">
+          <option value="">All categories</option>
+        </select>
+      </div>
+
+      <button id="reset-filters-btn" type="button" class="btn-ghost hidden">Reset filters</button>
+    </section>
+
+    <main id="workspace" class="workspace">
+      <aside class="results-pane" aria-label="Search results">
+        <div class="pane-header">
+          <span id="results-count" class="results-count">0 results</span>
+          <span id="search-speed" class="search-speed"></span>
+        </div>
+        <ul id="results-list" class="results-list" role="listbox" aria-label="Matching resources"></ul>
+      </aside>
+
+      <div id="split-resizer" class="split-resizer" role="separator" aria-orientation="vertical" aria-label="Resize sidebar" tabindex="0"></div>
+
+      <section id="detail-pane" class="detail-pane" aria-label="Resource details">
+        <div class="empty-state">
+          <p class="empty-title">Select a resource to inspect</p>
+          <p class="empty-sub">Start typing to search titles &amp; code, then press <kbd>Enter</kbd> to copy instantly.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="statusbar">
+      <div class="shortcuts">
+        <span><kbd>/</kbd> Search</span>
+        <span><kbd>&uarr;</kbd><kbd>&darr;</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Copy</span>
+        <span><kbd>f</kbd> Favorite</span>
+        <span><kbd>Esc</kbd> Unfocus / Clear</span>
+        <span><kbd>?</kbd> Operators</span>
+      </div>
+      <span id="status-message" class="status-message"></span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

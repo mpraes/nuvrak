@@ -1,0 +1,10 @@
+name: Databricks JDBC Drivers Download
+type: reference
+technology: databricks
+category: workflows
+url: https://databricks.com/spark/jdbc-drivers-download
+tags:
+- databricks
+- jdbc
+- drivers
+status: collected

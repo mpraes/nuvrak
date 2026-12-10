@@ -219,3 +219,22 @@ def test_add_cheatsheet_command_creates_yaml_and_md(tmp_path, monkeypatch):
     assert yaml_path.exists()
     assert md_path.exists()
     assert "# PySpark Joins" in md_path.read_text(encoding="utf-8")
+
+
+def test_search_and_reindex_cli_commands(tmp_path, monkeypatch):
+    create_sql_snippet(tmp_path)
+    create_reference(tmp_path)
+    monkeypatch.setattr(cli, "KNOWLEDGE_DIR", tmp_path)
+    buffer = patch_console(monkeypatch)
+
+    reindex_res = runner.invoke(cli.app, ["reindex"])
+    assert reindex_res.exit_code == 0
+    assert "Reindexed 2 resources" in buffer.getvalue()
+
+    buffer.truncate(0)
+    buffer.seek(0)
+    search_res = runner.invoke(cli.app, ["search", "DENSE_RANK"])
+    assert search_res.exit_code == 0
+    output = buffer.getvalue()
+    assert "Rank" in output
+    assert "DENSE_RANK" in output

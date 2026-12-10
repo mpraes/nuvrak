@@ -1,0 +1,11 @@
+name: Learning Spark V2 MLflow Project Example
+type: reference
+technology: pyspark
+category: workflows
+url: https://github.com/databricks/LearningSparkV2/#mlflow-project-example
+tags:
+- learning-spark
+- mlflow
+- github
+- example
+status: collected

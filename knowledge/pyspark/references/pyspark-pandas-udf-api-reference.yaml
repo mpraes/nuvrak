@@ -1,0 +1,10 @@
+name: PySpark pandas_udf API Reference
+type: reference
+technology: pyspark
+category: transformations
+url: https://spark.apache.org/docs/latest/api/python/reference/api/pyspark.sql.functions.pandas_udf.html
+tags:
+- pyspark
+- pandas-udf
+- api
+status: collected

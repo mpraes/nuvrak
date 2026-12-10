@@ -1,0 +1,10 @@
+name: Databricks Dynamic File Pruning
+type: reference
+technology: databricks
+category: optimization
+url: https://docs.databricks.com/delta/optimizations/dynamic-file-pruning.html
+tags:
+- delta-lake
+- optimization
+- z-order
+status: collected

@@ -1,0 +1,10 @@
+name: Essential PySpark Book Datasets
+type: reference
+technology: pyspark
+category: dataframe
+url: https://github.com/PacktPublishing/Essential-PySpark-for-Data-Analytics/tree/main/data
+tags:
+- pyspark
+- datasets
+- github
+status: collected

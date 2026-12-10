@@ -1,0 +1,10 @@
+name: Apache Spark Official Website
+type: reference
+technology: pyspark
+category: dataframe
+url: https://spark.apache.org/
+tags:
+- spark
+- official
+- docs
+status: collected

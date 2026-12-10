@@ -173,4 +173,7 @@ poetry.toml
 # LSP config files
 pyrightconfig.json
 
+# Nuvrak local search index cache
+.nuvrak/
+
 # End of https://www.toptal.com/developers/gitignore/api/python

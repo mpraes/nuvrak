@@ -1,0 +1,11 @@
+name: Data Algorithms with Spark GitHub Repo
+type: reference
+technology: pyspark
+category: performance
+url: https://github.com/mahmoudparsian/data-algorithms-with-spark
+tags:
+- pyspark
+- algorithms
+- book
+- github
+status: collected

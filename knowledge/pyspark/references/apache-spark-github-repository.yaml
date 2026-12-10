@@ -1,0 +1,10 @@
+name: Apache Spark GitHub Repository
+type: reference
+technology: pyspark
+category: dataframe
+url: https://github.com/apache/spark
+tags:
+- spark
+- github
+- source
+status: collected
